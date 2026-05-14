@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-bg-base: #0D1117;
+  --color-surface: #161B22;
+  --color-overlay: #1C2128;
+  --color-border: #30363D;
+  --color-text-primary: #E0E2EA;
+  --color-text-muted: #C0C7D4;
+  --color-code-blue: #58A6FF;
+  --color-throttle-teal: #3DDBD9;
+  --color-nav-bg: #101419;
+  --color-nav-border: #414752;
+  --color-code-bg: #090C10;
+
+  /* Fonts — JetBrains Mono loaded via next/font/google in layout.tsx */
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-jetbrains-mono), var(--font-geist-mono), monospace;
+
+  /* Spacing */
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 48px;
+  --spacing-xxl: 80px;
+
+  /* Container */
+  --container-max: 1100px;
+  --gutter: 24px;
+}
+
+body {
+  background: #0D1117;
+  color: #E0E2EA;
+  font-family: var(--font-sans);
+}
+
+/* ── Article body styles ── */
+.article-body h2 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #E0E2EA;
+  margin-top: 32px;
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.article-body h3 {
+  font-size: 18px;
+  font-weight: 500;
+  color: #E0E2EA;
+  margin-top: 24px;
+  margin-bottom: 8px;
+  line-height: 1.4;
+}
+
+.article-body p {
+  font-size: 17px;
+  color: #C0C7D4;
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.article-body pre {
+  background: #090C10;
+  border: 1px solid #30363D;
+  border-left: 3px solid #58A6FF;
+  padding: 16px;
+  overflow-x: auto;
+  font-family: var(--font-mono), monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 24px 0;
+  border-radius: 2px;
+  position: relative;
+}
+
+.article-body code {
+  font-family: var(--font-mono), monospace;
+  font-size: 13px;
+  background: #161B22;
+  padding: 2px 5px;
+  border-radius: 3px;
+  color: #E0E2EA;
+}
+
+.article-body pre code {
+  background: transparent;
+  padding: 0;
+  font-size: 14px;
+  color: #E0E2EA;
+  border-radius: 0;
+}
+
+.article-body blockquote {
+  border-left: 3px solid #58A6FF;
+  padding-left: 16px;
+  padding-top: 4px;
+  padding-bottom: 4px;
+  color: #C0C7D4;
+  font-style: italic;
+  margin: 20px 0;
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+.article-body table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+  font-size: 14px;
+}
+
+.article-body th {
+  text-align: left;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #30363D;
+  color: #C0C7D4;
+}
+
+.article-body td {
+  padding: 10px 0;
+  border-bottom: 1px solid #30363D;
+  color: #C0C7D4;
+  font-size: 14px;
+}
+
+.article-body ul,
+.article-body ol {
+  padding-left: 24px;
+  margin-bottom: 16px;
+  color: #C0C7D4;
+  font-size: 16px;
+}
+
+.article-body li {
+  margin: 6px 0;
+  line-height: 1.7;
+}
+
+.article-body a {
+  color: #58A6FF;
+  text-decoration: underline;
+}
+
+.article-body a:hover {
+  color: #a2c9ff;
+}
+
+.article-body strong {
+  color: #E0E2EA;
+  font-weight: 600;
+}
+
+.article-body em {
+  font-style: italic;
+}
+
+.article-body hr {
+  border: none;
+  border-top: 1px solid #30363D;
+  margin: 32px 0;
+}
+
+.article-body img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #30363D;
+  margin: 24px 0;
+}
+
+/* highlight.js token colors — keep our pre/code background, only take token spans */
+.article-body .hljs {
+  background: transparent;
+  padding: 0;
+  color: #E0E2EA;
+}

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Disclaimer - Code &amp; Throttle</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#4f3400",
+                        "on-secondary-fixed": "#00201f",
+                        "on-primary-fixed-variant": "#004882",
+                        "surface-tint": "#a2c9ff",
+                        "secondary": "#41dedc",
+                        "surface-container-lowest": "#0b0e14",
+                        "surface-bright": "#36393f",
+                        "surface-container": "#1c2025",
+                        "on-tertiary-fixed": "#281800",
+                        "primary-container": "#58a6ff",
+                        "outline-variant": "#414752",
+                        "surface": "#101419",
+                        "on-tertiary": "#432c00",
+                        "error-container": "#93000a",
+                        "secondary-fixed-dim": "#3ddbd9",
+                        "on-surface": "#e0e2ea",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "on-secondary-container": "#004a49",
+                        "tertiary-fixed": "#ffddaf",
+                        "secondary-container": "#00c2c0",
+                        "on-primary": "#00315c",
+                        "surface-container-highest": "#32353b",
+                        "tertiary-fixed-dim": "#ffba42",
+                        "inverse-surface": "#e0e2ea",
+                        "outline": "#8b919d",
+                        "surface-dim": "#101419",
+                        "error": "#ffb4ab",
+                        "primary-fixed": "#d3e4ff",
+                        "secondary-fixed": "#63f8f6",
+                        "on-background": "#e0e2ea",
+                        "tertiary-container": "#da9600",
+                        "on-primary-fixed": "#001c38",
+                        "surface-variant": "#32353b",
+                        "inverse-primary": "#0060aa",
+                        "surface-container-high": "#272a30",
+                        "surface-container-low": "#181c21",
+                        "inverse-on-surface": "#2d3136",
+                        "background": "#101419",
+                        "tertiary": "#ffba42",
+                        "on-tertiary-fixed-variant": "#614000",
+                        "primary": "#a2c9ff",
+                        "on-surface-variant": "#c0c7d4",
+                        "on-secondary": "#003736",
+                        "on-secondary-fixed-variant": "#00504f",
+                        "on-primary-container": "#003a6b",
+                        "on-error": "#690005",
+                        "on-error-container": "#ffdad6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "48px",
+                        "lg": "24px",
+                        "unit": "4px",
+                        "xxl": "80px",
+                        "gutter": "24px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "container-max": "1100px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "code-md": ["JetBrains Mono"],
+                        "body-md": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "code-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0D1117; color: #e0e2ea; }
+        .border-technical { border-color: #30363D; }
+        .bg-surface-level-1 { background-color: #161B22; }
+        .bg-surface-level-2 { background-color: #1C2128; }
+        .text-primary-accent { color: #58A6FF; }
+        .border-primary-accent { border-color: #58A6FF; }
+        .text-secondary-accent { color: #3DDBD9; }
+        .border-secondary-accent { border-color: #3DDBD9; }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased min-h-screen flex flex-col pt-[88px]">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant">
+<div class="max-w-container-max mx-auto flex justify-between items-center px-gutter py-md">
+<a class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface" href="#">Code &amp; Throttle</a>
+<div class="hidden md:flex items-center space-x-lg">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-80" href="#">Programming</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-80" href="#">FPV</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-80" href="#">About</a>
+<button class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-80 ml-md">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+<button class="md:hidden text-on-surface">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main class="flex-grow w-full max-w-[680px] mx-auto px-gutter py-xxl">
+<!-- Page Header -->
+<header class="mb-xl">
+<nav class="font-label-sm text-label-sm text-on-surface-variant mb-md flex items-center space-x-2">
+<a class="hover:text-primary transition-colors duration-200" href="#">Home</a>
+<span>→</span>
+<span class="text-on-surface-variant">Legal</span>
+<span>→</span>
+<span class="text-primary-accent">Disclaimer</span>
+</nav>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-sm">Disclaimer</h1>
+<p class="font-label-sm text-label-sm text-outline">Last updated: October 2024</p>
+<div class="w-full border-b border-technical mt-lg"></div>
+</header>
+<!-- Body Content -->
+<article class="space-y-xl text-on-surface-variant">
+<!-- Section 1: The short version -->
+<section class="bg-surface-level-1 border-l-[4px] border-primary-accent p-lg space-y-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">The Short Version</h2>
+<ul class="list-disc pl-lg space-y-sm">
+<li>All content is based on personal experience.</li>
+<li>Nothing here is professional advice — technical, legal, or financial.</li>
+<li>FPV builds and configurations may produce different results for different setups.</li>
+</ul>
+</section>
+<!-- Section 2: General Disclaimer -->
+<section class="space-y-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">General Information</h2>
+<p>The information provided on Code &amp; Throttle (the "Site") is for general informational and educational purposes only. All information on the Site is provided in good faith, however, we make no representation or warranty of any kind, express or implied, regarding the accuracy, adequacy, validity, reliability, availability, or completeness of any information on the Site.</p>
+<p>Under no circumstance shall we have any liability to you for any loss or damage of any kind incurred as a result of the use of the site or reliance on any information provided on the site. Your use of the site and your reliance on any information on the site is solely at your own risk.</p>
+</section>
+<!-- Section 3: FPV & Hardware Content -->
+<section class="border-l-[4px] border-secondary-accent pl-lg py-sm space-y-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">FPV &amp; Hardware Liability</h2>
+<p>Content related to First-Person View (FPV) drones, building, configuring (e.g., Betaflight, CLI commands), and flying involves inherent risks. Hardware configurations, firmware versions, and environmental factors vary wildly. The author is not responsible for any damage to equipment, property, or personal injury resulting from following tutorials or guides on this site. Always test equipment on the bench without props attached and fly in safe, legal environments.</p>
+</section>
+<!-- Section 4: Programming & Technical Content -->
+<section class="border-l-[4px] border-primary-accent pl-lg py-sm space-y-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">Software &amp; Code Provided "As-Is"</h2>
+<p>Code snippets, architectural diagrams, and software deployment strategies are provided "as-is" without warranty of any kind. What works in a specific testing environment or specific version may not translate directly to production environments or different technology stacks. You are responsible for thoroughly testing any code or configurations before deploying them to live or production environments.</p>
+</section>
+<!-- Section 5: External Links -->
+<section class="space-y-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">External Links Disclaimer</h2>
+<p>The Site may contain (or you may be sent through the Site) links to other websites or content belonging to or originating from third parties. Such external links are not investigated, monitored, or checked for accuracy, adequacy, validity, reliability, availability, or completeness by us. We do not warrant, endorse, guarantee, or assume responsibility for the accuracy or reliability of any information offered by third-party websites linked through the site.</p>
+</section>
+<!-- Section 6: Contact -->
+<section class="space-y-md pt-lg border-t border-technical mt-xl">
+<h2 class="font-headline-md text-headline-md text-on-surface">Questions?</h2>
+<p>If you have any questions about this Disclaimer, you can contact us at:</p>
+<p class="font-code-md text-code-md text-secondary-accent mt-sm block">hello@codeandthrottle.dev</p>
+<a class="inline-block mt-lg font-body-md text-body-md text-primary hover:text-surface-tint transition-colors duration-200" href="#">
+                    → Read our Privacy Policy
+                </a>
+</section>
+</article>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl border-t border-outline-variant dark:border-outline-variant bg-surface dark:bg-surface mt-auto">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center px-gutter">
+<div class="font-headline-md text-headline-md font-bold text-on-surface mb-lg md:mb-0">Code &amp; Throttle</div>
+<div class="flex space-x-lg mb-lg md:mb-0">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-secondary dark:text-secondary hover:text-secondary transition-colors" href="#">RSS Feed</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-secondary dark:text-secondary hover:text-secondary transition-colors" href="#">Github</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-secondary dark:text-secondary hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+</div>
+<div class="font-label-sm text-label-sm uppercase tracking-widest text-secondary dark:text-secondary">
+                © 2024 Code &amp; Throttle. Built for precision.
+            </div>
+</div>
+</footer>
+</body></html>

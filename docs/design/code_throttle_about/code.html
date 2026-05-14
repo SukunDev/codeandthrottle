@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About - Code &amp; Throttle</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error-container": "#93000a",
+                        "primary-container": "#58a6ff",
+                        "tertiary-fixed": "#ffddaf",
+                        "surface-bright": "#36393f",
+                        "on-secondary-fixed": "#00201f",
+                        "on-primary-fixed-variant": "#004882",
+                        "on-background": "#e0e2ea",
+                        "surface-container-lowest": "#0b0e14",
+                        "primary": "#a2c9ff",
+                        "surface-variant": "#32353b",
+                        "outline-variant": "#414752",
+                        "on-tertiary": "#432c00",
+                        "error": "#ffb4ab",
+                        "on-tertiary-fixed-variant": "#614000",
+                        "secondary-container": "#00c2c0",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "secondary-fixed": "#63f8f6",
+                        "surface-container-high": "#272a30",
+                        "secondary-fixed-dim": "#3ddbd9",
+                        "surface-container-low": "#181c21",
+                        "on-error-container": "#ffdad6",
+                        "inverse-on-surface": "#2d3136",
+                        "primary-fixed": "#d3e4ff",
+                        "background": "#101419",
+                        "on-tertiary-container": "#4f3400",
+                        "on-secondary-fixed-variant": "#00504f",
+                        "outline": "#8b919d",
+                        "tertiary-container": "#da9600",
+                        "on-primary": "#00315c",
+                        "on-primary-container": "#003a6b",
+                        "on-error": "#690005",
+                        "surface-dim": "#101419",
+                        "secondary": "#41dedc",
+                        "on-surface-variant": "#c0c7d4",
+                        "inverse-primary": "#0060aa",
+                        "on-primary-fixed": "#001c38",
+                        "surface": "#101419",
+                        "tertiary-fixed-dim": "#ffba42",
+                        "on-secondary": "#003736",
+                        "on-surface": "#e0e2ea",
+                        "surface-container-highest": "#32353b",
+                        "surface-container": "#1c2025",
+                        "tertiary": "#ffba42",
+                        "on-tertiary-fixed": "#281800",
+                        "on-secondary-container": "#004a49",
+                        "inverse-surface": "#e0e2ea",
+                        "surface-tint": "#a2c9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "md": "16px",
+                        "container-max": "1100px",
+                        "xxl": "80px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "unit": "4px",
+                        "xl": "48px",
+                        "lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Geist"],
+                        "body-md": ["Geist"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg": ["Geist"],
+                        "code-md": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "code-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0D1117; color: #e0e2ea; }
+        .surface-card { background-color: #161B22; border: 1px solid #30363D; }
+        .surface-card:hover { border-color: #58a6ff; }
+        .border-line { border-color: #30363D; }
+        .text-accent-blue { color: #58a6ff; }
+        .text-accent-teal { color: #3ddbd9; }
+        .bg-accent-blue { background-color: #58a6ff; }
+        .bg-accent-teal { background-color: #3ddbd9; }
+    </style>
+</head>
+<body class="font-body-md antialiased min-h-screen flex flex-col pt-[80px]">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-surface fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline-variant">
+<div class="flex justify-between items-center px-gutter py-md max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface cursor-pointer">
+                Code &amp; Throttle
+            </div>
+<div class="hidden md:flex gap-lg">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Programming</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">FPV</a>
+<a class="font-body-md text-body-md text-primary dark:text-primary border-b-2 border-primary transition-colors duration-200" href="#">About</a>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors duration-200">search</span>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-gutter py-xxl flex flex-col gap-xxl">
+<!-- Header -->
+<header class="flex flex-col gap-md">
+<div class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">
+                Home <span class="mx-sm text-outline-variant">→</span> About
+            </div>
+<h1 class="font-display-lg text-display-lg text-on-surface">About me.</h1>
+<hr class="border-t border-line mt-md"/>
+</header>
+<!-- Bio Section -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-xl">
+<!-- Left: Text -->
+<div class="md:col-span-7 flex flex-col gap-md font-body-lg text-body-lg text-on-surface-variant">
+<p>
+                    I'm a software engineer by day and an FPV drone pilot by weekend. I started writing code to build things that didn't exist, and I started flying drones to see things from perspectives I couldn't reach. 
+                </p>
+<p>
+                    With over a decade of experience in the tech industry, I've worked across various domains, from backend systems scaling to millions of requests to highly interactive frontend applications. My core expertise lies in building robust, performant systems that solve real-world problems elegantly.
+                </p>
+<p>
+                    "Code &amp; Throttle" is where these two worlds intersect. It's a space for me to document my learnings, share technical deep dives, and showcase the exhilarating world of FPV freestyle and cinematic flying. It's an exploration of precision, both in logic and in motion.
+                </p>
+</div>
+<!-- Right: Profile -->
+<div class="md:col-span-5 flex flex-col items-center md:items-start gap-lg pl-0 md:pl-xl border-t md:border-t-0 md:border-l border-line pt-xl md:pt-0">
+<div class="w-48 h-48 surface-card flex items-center justify-center rounded-DEFAULT group cursor-default transition-colors duration-300">
+<span class="font-display-lg text-display-lg text-accent-blue font-bold tracking-tighter group-hover:scale-110 transition-transform duration-300">CT</span>
+</div>
+<div class="flex flex-col gap-sm w-full">
+<h2 class="font-headline-md text-headline-md text-on-surface">Alex R.</h2>
+<div class="flex items-center gap-sm font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+<span>Semarang, Indonesia</span>
+</div>
+<div class="flex items-center gap-sm font-label-sm text-label-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">code</span>
+<span>Developer · FPV Pilot</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Stack & Gear -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-xl">
+<!-- Stack -->
+<div class="flex flex-col gap-lg">
+<h3 class="font-headline-md text-headline-md flex items-center gap-md text-on-surface border-b border-line pb-sm">
+<span class="material-symbols-outlined text-accent-blue">terminal</span>
+                    My stack
+                </h3>
+<div class="flex flex-col gap-sm">
+<div class="flex justify-between items-center py-sm border-b border-line border-opacity-50">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Language</span>
+<span class="font-code-md text-code-md text-on-surface">Go, TypeScript</span>
+</div>
+<div class="flex justify-between items-center py-sm border-b border-line border-opacity-50">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Framework</span>
+<span class="font-code-md text-code-md text-on-surface">Next.js</span>
+</div>
+<div class="flex justify-between items-center py-sm border-b border-line border-opacity-50">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Editor</span>
+<span class="font-code-md text-code-md text-on-surface">Neovim</span>
+</div>
+<div class="flex justify-between items-center py-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">OS</span>
+<span class="font-code-md text-code-md text-on-surface">macOS</span>
+</div>
+</div>
+</div>
+<!-- Gear -->
+<div class="flex flex-col gap-lg">
+<h3 class="font-headline-md text-headline-md flex items-center gap-md text-on-surface border-b border-line pb-sm">
+<span class="material-symbols-outlined text-accent-teal">flight_takeoff</span>
+                    My gear
+                </h3>
+<div class="flex flex-col gap-sm">
+<div class="flex justify-between items-center py-sm border-b border-line border-opacity-50">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Frame</span>
+<span class="font-code-md text-code-md text-on-surface">AOS 5.5 EVO</span>
+</div>
+<div class="flex justify-between items-center py-sm border-b border-line border-opacity-50">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Motors</span>
+<span class="font-code-md text-code-md text-on-surface">Xing2 2207</span>
+</div>
+<div class="flex justify-between items-center py-sm border-b border-line border-opacity-50">
+<span class="font-label-sm text-label-sm text-on-surface-variant">FC</span>
+<span class="font-code-md text-code-md text-on-surface">Blitz F7</span>
+</div>
+<div class="flex justify-between items-center py-sm border-b border-line border-opacity-50">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Camera</span>
+<span class="font-code-md text-code-md text-on-surface">DJI O3</span>
+</div>
+<div class="flex justify-between items-center py-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Goggles</span>
+<span class="font-code-md text-code-md text-on-surface">Goggles 2</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Timeline -->
+<section class="flex flex-col gap-lg">
+<h2 class="font-headline-lg text-headline-lg text-on-surface">How I got here.</h2>
+<div class="relative flex flex-col gap-xl pl-lg border-l border-line ml-[100px] mt-md">
+<!-- Entry 1 -->
+<div class="relative">
+<div class="absolute -left-[100px] w-[80px] text-right font-label-sm text-label-sm text-outline-variant top-[4px]">
+                        2023
+                    </div>
+<div class="absolute -left-[29px] w-[10px] h-[10px] rounded-full bg-accent-teal top-[6px] border-2 border-[#0D1117]"></div>
+<div class="flex flex-col gap-xs">
+<h4 class="font-headline-md text-headline-md text-on-surface text-[18px]">First Cinematic FPV Build</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Transitioned from pre-built micro drones to custom 5-inch builds, focusing on digital transmission for high-quality cinematic footage.</p>
+</div>
+</div>
+<!-- Entry 2 -->
+<div class="relative">
+<div class="absolute -left-[100px] w-[80px] text-right font-label-sm text-label-sm text-outline-variant top-[4px]">
+                        2021
+                    </div>
+<div class="absolute -left-[29px] w-[10px] h-[10px] rounded-full bg-accent-blue top-[6px] border-2 border-[#0D1117]"></div>
+<div class="flex flex-col gap-xs">
+<h4 class="font-headline-md text-headline-md text-on-surface text-[18px]">Senior Engineer Role</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Led a team of developers in re-architecting a monolithic application into a distributed microservices ecosystem using Go and gRPC.</p>
+</div>
+</div>
+<!-- Entry 3 -->
+<div class="relative">
+<div class="absolute -left-[100px] w-[80px] text-right font-label-sm text-label-sm text-outline-variant top-[4px]">
+                        2019
+                    </div>
+<div class="absolute -left-[29px] w-[10px] h-[10px] rounded-full bg-accent-teal top-[6px] border-2 border-[#0D1117]"></div>
+<div class="flex flex-col gap-xs">
+<h4 class="font-headline-md text-headline-md text-on-surface text-[18px]">Discovered FPV</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Bought my first analog radio and spent countless hours in simulators before taking a tinywhoop to the skies. Hooked immediately.</p>
+</div>
+</div>
+<!-- Entry 4 -->
+<div class="relative">
+<div class="absolute -left-[100px] w-[80px] text-right font-label-sm text-label-sm text-outline-variant top-[4px]">
+                        2015
+                    </div>
+<div class="absolute -left-[29px] w-[10px] h-[10px] rounded-full bg-accent-blue top-[6px] border-2 border-[#0D1117]"></div>
+<div class="flex flex-col gap-xs">
+<h4 class="font-headline-md text-headline-md text-on-surface text-[18px]">First Developer Job</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Started my professional career building internal tooling and CRUD applications. Learned the importance of clean code and CI/CD early on.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Connect -->
+<section class="flex flex-col items-center justify-center gap-lg py-xl border-t border-line mt-xl">
+<h2 class="font-headline-md text-headline-md text-on-surface">Find me elsewhere.</h2>
+<div class="flex gap-md">
+<button class="px-lg py-sm border border-line bg-transparent text-on-surface font-label-sm text-label-sm uppercase hover:border-accent-blue transition-colors duration-200">GitHub</button>
+<button class="px-lg py-sm border border-line bg-transparent text-on-surface font-label-sm text-label-sm uppercase hover:border-accent-blue transition-colors duration-200">Twitter</button>
+<button class="px-lg py-sm border border-line bg-transparent text-on-surface font-label-sm text-label-sm uppercase hover:border-accent-teal transition-colors duration-200">Instagram</button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface dark:bg-surface w-full py-xl border-t border-outline-variant dark:border-outline-variant mt-auto">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center px-gutter gap-lg md:gap-0">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">
+                Code &amp; Throttle
+            </div>
+<div class="font-label-sm text-label-sm uppercase tracking-widest text-secondary dark:text-secondary text-center md:text-left">
+                © 2024 Code &amp; Throttle. Built for precision.
+            </div>
+<div class="flex gap-lg">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors" href="#">RSS Feed</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors" href="#">Github</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+</body></html>

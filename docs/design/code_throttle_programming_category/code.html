@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Programming - Code &amp; Throttle</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#a2c9ff",
+                        "inverse-primary": "#0060aa",
+                        "tertiary-fixed": "#ffddaf",
+                        "on-primary": "#00315c",
+                        "on-secondary": "#003736",
+                        "primary-fixed-dim": "#a2c9ff",
+                        "outline": "#8b919d",
+                        "error": "#ffb4ab",
+                        "surface-tint": "#a2c9ff",
+                        "outline-variant": "#414752",
+                        "inverse-surface": "#e0e2ea",
+                        "on-secondary-fixed-variant": "#00504f",
+                        "on-secondary-container": "#004a49",
+                        "error-container": "#93000a",
+                        "surface-variant": "#32353b",
+                        "surface": "#101419",
+                        "background": "#101419",
+                        "on-primary-fixed": "#001c38",
+                        "secondary-fixed": "#63f8f6",
+                        "primary-fixed": "#d3e4ff",
+                        "surface-container-low": "#181c21",
+                        "on-primary-fixed-variant": "#004882",
+                        "on-surface-variant": "#c0c7d4",
+                        "on-tertiary-fixed-variant": "#614000",
+                        "on-background": "#e0e2ea",
+                        "on-tertiary": "#432c00",
+                        "on-primary-container": "#003a6b",
+                        "inverse-on-surface": "#2d3136",
+                        "surface-container": "#1c2025",
+                        "surface-container-lowest": "#0b0e14",
+                        "on-tertiary-fixed": "#281800",
+                        "surface-container-highest": "#32353b",
+                        "surface-bright": "#36393f",
+                        "secondary": "#41dedc",
+                        "tertiary-container": "#da9600",
+                        "surface-dim": "#101419",
+                        "primary-container": "#58a6ff",
+                        "tertiary": "#ffba42",
+                        "on-secondary-fixed": "#00201f",
+                        "tertiary-fixed-dim": "#ffba42",
+                        "secondary-container": "#00c2c0",
+                        "on-tertiary-container": "#4f3400",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-high": "#272a30",
+                        "on-surface": "#e0e2ea",
+                        "secondary-fixed-dim": "#3ddbd9",
+                        "on-error": "#690005"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "unit": "4px",
+                        "xs": "4px",
+                        "xxl": "80px",
+                        "container-max": "1100px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "xl": "48px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Geist"],
+                        "code-md": ["JetBrains Mono"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-lg-mobile": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "body-md": ["Geist"],
+                        "body-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "code-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0D1117; color: #e0e2ea; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .surface-card { background-color: #161B22; }
+        .border-technical { border-color: #30363D; }
+        .accent-primary { color: #58A6FF; }
+        .accent-primary-bg { background-color: #58A6FF; }
+        .accent-primary-border { border-color: #58A6FF; }
+    </style>
+</head>
+<body class="font-body-md text-body-md antialiased pt-20">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-surface fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline-variant">
+<div class="flex justify-between items-center px-gutter py-md max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface flex items-center gap-xs" href="/">
+                Code <span class="accent-primary">&amp;</span> Throttle
+            </a>
+<div class="hidden md:flex gap-lg items-center">
+<a class="font-body-md text-body-md text-primary dark:text-primary border-b-2 border-primary pb-1" href="#">Programming</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">FPV</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">About</a>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 cursor-pointer transition-all active:opacity-80">
+<span class="material-symbols-outlined">search</span>
+</button>
+<!-- Mobile Menu Button -->
+<button class="md:hidden text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</div>
+</nav>
+<main class="max-w-container-max mx-auto px-gutter py-xl">
+<!-- Category Hero -->
+<section class="surface-card border border-technical p-xl mb-lg">
+<div class="flex flex-col gap-lg border-l-4 accent-primary-border pl-lg">
+<div class="font-code-md text-code-md text-on-surface-variant flex items-center gap-sm">
+<span>Home</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+<span class="accent-primary">Programming</span>
+</div>
+<div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-sm">Programming</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                        Hands-on articles about real engineering problems — written from the trenches.
+                    </p>
+</div>
+<div class="font-code-md text-code-md text-on-surface-variant">
+                    12 articles <span class="mx-xs">·</span> Last updated Oct 14
+                </div>
+</div>
+</section>
+<!-- Filter/Sort Bar -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center py-md mb-xl border-b border-technical gap-md">
+<div class="flex gap-md overflow-x-auto w-full md:w-auto pb-sm md:pb-0 hide-scrollbar">
+<button class="font-label-sm text-label-sm accent-primary-bg text-black px-md py-sm border border-transparent whitespace-nowrap">
+                    ALL
+                </button>
+<button class="font-label-sm text-label-sm text-on-surface hover:accent-primary px-md py-sm border border-technical hover:accent-primary-border transition-colors whitespace-nowrap">
+                    TUTORIAL
+                </button>
+<button class="font-label-sm text-label-sm text-on-surface hover:accent-primary px-md py-sm border border-technical hover:accent-primary-border transition-colors whitespace-nowrap">
+                    DEEP DIVE
+                </button>
+</div>
+<div class="flex items-center gap-sm text-on-surface-variant font-label-sm text-label-sm">
+<span>SORT:</span>
+<button class="flex items-center gap-xs hover:text-on-surface transition-colors">
+                    LATEST FIRST <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Article List -->
+<div class="flex flex-col gap-md mb-xxl">
+<!-- Article 1 -->
+<article class="surface-card border border-technical hover:border-primary transition-colors group flex flex-col md:flex-row cursor-pointer border-l-4 accent-primary-border">
+<div class="flex-grow p-lg flex flex-col gap-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors mb-sm">
+                            Building a Custom Flight Controller with Rust
+                        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                            Exploring the intersection of embedded systems and memory safety by porting core PID loops to Rust on STM32 hardware. This deep dive covers setup, cross-compilation, and zero-cost abstractions in an RTOS environment.
+                        </p>
+</div>
+<div class="flex gap-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-[#1C2128] px-sm py-xs border border-technical">RUST</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-[#1C2128] px-sm py-xs border border-technical">EMBEDDED</span>
+</div>
+</div>
+<div class="p-lg md:border-l border-technical flex md:flex-col justify-between items-center md:items-end md:w-48 bg-[#090C10]">
+<div class="flex flex-col md:text-right gap-xs">
+<span class="font-code-md text-code-md text-on-surface">OCT 14</span>
+<span class="font-code-md text-code-md text-on-surface-variant">12 MIN READ</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors mt-auto hidden md:block">arrow_forward</span>
+</div>
+</article>
+<!-- Article 2 -->
+<article class="surface-card border border-technical hover:border-primary transition-colors group flex flex-col md:flex-row cursor-pointer border-l-4 accent-primary-border">
+<div class="flex-grow p-lg flex flex-col gap-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors mb-sm">
+                            Optimizing WebGL Telemetry Visualizations
+                        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                            A tutorial on handling massive streams of blackbox data in the browser. We implement instanced rendering and custom shaders to maintain 60fps while graphing thousands of data points per second.
+                        </p>
+</div>
+<div class="flex gap-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-[#1C2128] px-sm py-xs border border-technical">TS</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-[#1C2128] px-sm py-xs border border-technical">WEBGL</span>
+</div>
+</div>
+<div class="p-lg md:border-l border-technical flex md:flex-col justify-between items-center md:items-end md:w-48 bg-[#090C10]">
+<div class="flex flex-col md:text-right gap-xs">
+<span class="font-code-md text-code-md text-on-surface">SEP 28</span>
+<span class="font-code-md text-code-md text-on-surface-variant">8 MIN READ</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors mt-auto hidden md:block">arrow_forward</span>
+</div>
+</article>
+<!-- Article 3 -->
+<article class="surface-card border border-technical hover:border-primary transition-colors group flex flex-col md:flex-row cursor-pointer border-l-4 accent-primary-border">
+<div class="flex-grow p-lg flex flex-col gap-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors mb-sm">
+                            Reverse Engineering Betaflight Protocols
+                        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                            Understanding the MSP (MultiWii Serial Protocol) structure to build custom telemetry dashboards. We break down the byte frames and write a parser in Python to extract real-time gyro and PID loop data.
+                        </p>
+</div>
+<div class="flex gap-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-[#1C2128] px-sm py-xs border border-technical">PYTHON</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-[#1C2128] px-sm py-xs border border-technical">PROTOCOLS</span>
+</div>
+</div>
+<div class="p-lg md:border-l border-technical flex md:flex-col justify-between items-center md:items-end md:w-48 bg-[#090C10]">
+<div class="flex flex-col md:text-right gap-xs">
+<span class="font-code-md text-code-md text-on-surface">SEP 15</span>
+<span class="font-code-md text-code-md text-on-surface-variant">15 MIN READ</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors mt-auto hidden md:block">arrow_forward</span>
+</div>
+</article>
+<!-- Article 4 -->
+<article class="surface-card border border-technical hover:border-primary transition-colors group flex flex-col md:flex-row cursor-pointer border-l-4 accent-primary-border">
+<div class="flex-grow p-lg flex flex-col gap-md">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface group-hover:text-primary transition-colors mb-sm">
+                            Deploying Inference Models to the Edge
+                        </h2>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-2">
+                            How to optimize YOLO object detection models for deployment on companion computers like the Raspberry Pi or Jetson Nano for real-time drone tracking and obstacle avoidance.
+                        </p>
+</div>
+<div class="flex gap-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-[#1C2128] px-sm py-xs border border-technical">C++</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-[#1C2128] px-sm py-xs border border-technical">AI/ML</span>
+</div>
+</div>
+<div class="p-lg md:border-l border-technical flex md:flex-col justify-between items-center md:items-end md:w-48 bg-[#090C10]">
+<div class="flex flex-col md:text-right gap-xs">
+<span class="font-code-md text-code-md text-on-surface">AUG 30</span>
+<span class="font-code-md text-code-md text-on-surface-variant">10 MIN READ</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors mt-auto hidden md:block">arrow_forward</span>
+</div>
+</article>
+</div>
+<!-- Pagination -->
+<div class="flex justify-center items-center gap-md font-code-md text-code-md text-on-surface-variant">
+<button class="hover:text-on-surface transition-colors disabled:opacity-50" disabled="">Previous</button>
+<span class="text-technical">·</span>
+<button class="accent-primary font-bold">1</button>
+<span class="text-technical">·</span>
+<button class="hover:text-on-surface transition-colors">2</button>
+<span class="text-technical">·</span>
+<button class="hover:text-on-surface transition-colors">3</button>
+<span class="text-technical">·</span>
+<button class="hover:text-on-surface transition-colors">Next</button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface dark:bg-surface w-full py-xl border-t border-outline-variant dark:border-outline-variant">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center px-gutter gap-md">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">
+                Code <span class="accent-primary">&amp;</span> Throttle
+            </div>
+<div class="font-label-sm text-label-sm uppercase tracking-widest text-secondary dark:text-secondary text-center md:text-left">
+                © 2024 Code &amp; Throttle. Built for precision.
+            </div>
+<div class="flex gap-lg font-label-sm text-label-sm uppercase tracking-widest">
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">RSS Feed</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Github</a>
+<a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+</body></html>

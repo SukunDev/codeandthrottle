@@ -1,0 +1,204 @@
+---
+title: "Mastering TypeScript Generics: From Confused to Confident"
+slug: "mastering-typescript-generics"
+excerpt: "Generics were the thing I kept skipping in the TypeScript docs. Then I spent two hours fighting the compiler on a real project and finally understood why they matter. Here's everything I wish someone had told me."
+category: "programming"
+tags: ["TypeScript", "Generics", "Web Development", "Type Safety"]
+publishedAt: "2024-11-15"
+readTime: 8
+featured: true
+---
+
+# Mastering TypeScript Generics: From Confused to Confident
+
+Let me be honest: I avoided TypeScript generics for longer than I should have. Every time I opened the docs and saw `<T>` floating around in function signatures, my eyes glazed over. It looked like math notation, and I'm a programmer, not a mathematician. So I just kept writing `any` and moving on.
+
+Then I landed on a project where the codebase had been `any`-poisoned for months. Functions that were supposed to return user objects were returning `any`. API responses were `any`. The TypeScript compiler was essentially decorative at that point — it couldn't catch anything because nobody had given it enough information to work with. When a refactor broke something, we found out at runtime, not at compile time.
+
+That's when I actually sat down and learned generics properly. It took an afternoon, one mildly painful debugging session, and a lot of compiler errors before it clicked. This is my attempt to compress that process into something you can read in eight minutes.
+
+## What Generics Actually Are
+
+The shortest explanation: **generics let you write code that works with multiple types without throwing away type information.**
+
+Consider this function that grabs a value from an object by key:
+
+```typescript
+// The naive approach — you lose all type information
+function getProperty(obj: object, key: string): any {
+  return (obj as any)[key]
+}
+
+// The generic approach — TypeScript knows exactly what you're getting back
+function getProperty<T, K extends keyof T>(obj: T, key: K): T[K] {
+  return obj[key]
+}
+
+// Usage
+const user = { name: "Alan", age: 28, city: "Semarang" }
+
+const name = getProperty(user, "name")   // TypeScript knows this is string
+const age = getProperty(user, "age")     // TypeScript knows this is number
+// getProperty(user, "email")            // Error: "email" is not a key of user
+```
+
+In the naive version, you get an `any` back and you've told the compiler to stop helping you. In the generic version, `T` captures the type of `obj`, `K extends keyof T` ensures `key` is actually a valid key of that object, and `T[K]` is the return type — which TypeScript resolves to the actual type of that property. Not `any`. Not `unknown`. The exact type.
+
+The `<T, K extends keyof T>` part is the generic declaration. `T` and `K` are type parameters — placeholders that get filled in when you call the function. TypeScript infers them from your arguments, so you rarely need to write them explicitly.
+
+## Constraints: Telling TypeScript What You Expect
+
+`extends` in generics is not the same `extends` as class inheritance. In this context it means "must be assignable to" — it's a constraint.
+
+```typescript
+// Without constraint — T could be anything, including number or boolean
+function printLength<T>(value: T): void {
+  console.log(value.length) // Error: Property 'length' does not exist on type 'T'
+}
+
+// With constraint — T must have a length property
+function printLength<T extends { length: number }>(value: T): void {
+  console.log(value.length) // Works fine
+}
+
+printLength("hello")         // string has .length — OK
+printLength([1, 2, 3])       // array has .length — OK
+printLength({ length: 42 })  // object with length — OK
+printLength(42)              // Error: number doesn't have .length
+```
+
+Constraints let you access properties on generic types without losing the type variable. This matters because `T extends { length: number }` still preserves `T` — the return type can still be `T`, not just `{ length: number }`.
+
+I spent two hours fighting the TypeScript compiler on this one when I tried to write a generic sort function. I kept getting errors accessing properties that I knew existed, and the fix in every case was: add the right constraint.
+
+## Conditional Types: Types That Make Decisions
+
+This is where things get genuinely powerful, and also genuinely confusing the first time you see it.
+
+```typescript
+// The built-in NonNullable uses a conditional type
+type NonNullable<T> = T extends null | undefined ? never : T
+
+// Usage
+type A = NonNullable<string | null>        // string
+type B = NonNullable<number | undefined>   // number
+type C = NonNullable<null>                 // never
+```
+
+The syntax `T extends X ? Y : Z` reads as: "if `T` is assignable to `X`, resolve to `Y`, otherwise resolve to `Z`". When `T` is a union like `string | null`, TypeScript distributes the conditional over each member of the union individually. So `NonNullable<string | null>` becomes `NonNullable<string> | NonNullable<null>` which becomes `string | never` which simplifies to `string`.
+
+> **Note:** The `never` type means "this can never happen" — a value of type `never` cannot exist. When TypeScript sees `string | never`, it simplifies to just `string`, because `never` contributes nothing to a union. This is exactly what you want when filtering out `null` and `undefined`.
+
+Conditional types show up in a lot of utility types. `ReturnType<T>`, `Parameters<T>`, `Awaited<T>` — these all use conditional types under the hood. Understanding this one concept makes the whole standard library readable.
+
+## The `infer` Keyword: Extracting Types from Types
+
+`infer` only works inside conditional types and it lets you extract a type from a pattern match. The classic example is inferring the return type of a function:
+
+```typescript
+// What ReturnType actually looks like under the hood
+type MyReturnType<T> = T extends (...args: any[]) => infer R ? R : never
+
+function fetchUser(): Promise<{ id: string; name: string }> {
+  return Promise.resolve({ id: "1", name: "Alan" })
+}
+
+type UserResponse = MyReturnType<typeof fetchUser>
+// UserResponse = Promise<{ id: string; name: string }>
+```
+
+The `infer R` part says "if `T` matches the pattern `(...args: any[]) => something`, capture that `something` as `R` and use it". It's pattern matching for types.
+
+Where this gets useful in practice: unwrapping Promise types. If you have a function that returns `Promise<User>` and you want to get `User` out of that, `infer` is how you do it.
+
+```typescript
+type Awaited<T> = T extends Promise<infer U> ? Awaited<U> : T
+
+// This is recursive — handles Promise<Promise<string>> → string
+type A = Awaited<Promise<string>>           // string
+type B = Awaited<Promise<Promise<number>>>  // number
+type C = Awaited<string>                    // string (not a Promise, passthrough)
+```
+
+This is also in the standard library now, but writing it yourself at least once makes you understand how deeply TypeScript lets you reason about types.
+
+## A Real-World Example: Typed API Response Wrapper
+
+Here's something I actually use. When you're working with an API, responses generally have a consistent shape — data when it works, an error when it doesn't. Without generics you end up either duplicating this structure or reaching for `any`.
+
+```typescript
+// A generic API response wrapper
+type ApiResponse<T> = {
+  data: T | null
+  error: string | null
+  status: number
+}
+
+// Generic fetch helper with typed response
+async function apiFetch<T>(url: string): Promise<ApiResponse<T>> {
+  try {
+    const res = await fetch(url)
+    const data = await res.json() as T
+    return { data, error: null, status: res.status }
+  } catch (err) {
+    return {
+      data: null,
+      error: err instanceof Error ? err.message : "Unknown error",
+      status: 500,
+    }
+  }
+}
+
+// Define your response shapes separately
+type User = {
+  id: string
+  name: string
+  email: string
+}
+
+type Post = {
+  id: string
+  title: string
+  slug: string
+}
+
+// Usage — TypeScript knows exactly what you're getting back
+const userResponse = await apiFetch<User>("/api/users/1")
+if (userResponse.data) {
+  console.log(userResponse.data.name)   // TypeScript: string — OK
+  console.log(userResponse.data.title)  // Error: property 'title' doesn't exist on User
+}
+
+const postResponse = await apiFetch<Post>("/api/posts/hello-world")
+if (postResponse.data) {
+  console.log(postResponse.data.slug)   // TypeScript: string — OK
+}
+```
+
+This is about 30 lines of code that makes every single API call in your codebase type-safe. No more `(response as any).data.whatever`. The compiler tells you at write time if you're accessing a field that doesn't exist on the response type.
+
+## Common Pitfalls
+
+### Generic Constraints That Are Too Broad
+
+`T extends object` is almost never what you want. It allows arrays, functions, class instances — basically anything that isn't a primitive. Be specific. If you need an object with particular fields, write out those fields: `T extends { id: string; name: string }`.
+
+### Defaulting to `any` Inside Generic Functions
+
+If you have a generic `T` and you cast to `any` inside the function body, you've broken the type chain. The caller gets `any` back even though the signature promised `T`. Use type guards or assertions against specific types instead.
+
+### Overusing Generics
+
+Not everything needs to be generic. If a function only ever operates on `string`, typing it as `function process<T extends string>(value: T): T` is pointless over `function process(value: string): string`. Add generics when you actually need to preserve the relationship between input and output types, or when you need to work with multiple types in a uniform way.
+
+### Forgetting That Inference Is Your Friend
+
+You rarely need to write `getProperty<User, "name">(user, "name")`. TypeScript infers `T = User` and `K = "name"` from the arguments automatically. Write out type parameters explicitly only when inference fails or when you want to be intentional (like `apiFetch<User>(url)` where the return type can't be inferred from arguments).
+
+## Where to Go from Here
+
+The TypeScript handbook's section on generics is actually good once you have the foundation. The utility types section (`Partial`, `Required`, `Pick`, `Omit`, `Extract`, `Exclude`) is worth reading through because all of them are implemented with the patterns described above — conditional types, `infer`, constraints — and seeing the source of something you already use is a good way to solidify the concepts.
+
+The other thing that helped me: read other people's TypeScript. The `type-fest` library on GitHub is a collection of utility types with readable source code. Every type in there is an applied lesson in what generics can do.
+
+Generics stopped feeling like magic once I understood that TypeScript is just carrying information forward — from where a value enters a function to where it exits. The type variable is the vehicle for that information. Once that framing clicked, the syntax stopped being intimidating and started being useful.

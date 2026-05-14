@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Code &amp; Throttle - Homepage</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#614000",
+                        "tertiary-fixed-dim": "#ffba42",
+                        "on-secondary-fixed": "#00201f",
+                        "tertiary-fixed": "#ffddaf",
+                        "on-secondary-container": "#004a49",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#3ddbd9",
+                        "on-background": "#e0e2ea",
+                        "primary": "#a2c9ff",
+                        "surface-container-highest": "#32353b",
+                        "surface-container-lowest": "#0b0e14",
+                        "surface-dim": "#101419",
+                        "on-primary-fixed-variant": "#004882",
+                        "on-secondary": "#003736",
+                        "primary-container": "#58a6ff",
+                        "inverse-surface": "#e0e2ea",
+                        "outline": "#8b919d",
+                        "error": "#ffb4ab",
+                        "on-primary": "#00315c",
+                        "surface-tint": "#a2c9ff",
+                        "tertiary": "#ffba42",
+                        "primary-fixed": "#d3e4ff",
+                        "on-tertiary-fixed": "#281800",
+                        "on-surface": "#e0e2ea",
+                        "error-container": "#93000a",
+                        "inverse-primary": "#0060aa",
+                        "inverse-on-surface": "#2d3136",
+                        "on-error": "#690005",
+                        "outline-variant": "#414752",
+                        "surface-container-low": "#181c21",
+                        "on-primary-fixed": "#001c38",
+                        "surface-container": "#1c2025",
+                        "surface-bright": "#36393f",
+                        "on-tertiary": "#432c00",
+                        "on-tertiary-container": "#4f3400",
+                        "on-primary-container": "#003a6b",
+                        "surface-container-high": "#272a30",
+                        "tertiary-container": "#da9600",
+                        "secondary": "#41dedc",
+                        "on-secondary-fixed-variant": "#00504f",
+                        "background": "#101419",
+                        "secondary-fixed": "#63f8f6",
+                        "surface": "#101419",
+                        "secondary-container": "#00c2c0",
+                        "surface-variant": "#32353b",
+                        "on-surface-variant": "#c0c7d4",
+                        "primary-fixed-dim": "#a2c9ff",
+                        
+                        // Adding specific hex requested
+                        "bg-base": "#0D1117",
+                        "surface-card": "#161B22",
+                        "border-base": "#30363D"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "container-max": "1100px",
+                        "lg": "24px",
+                        "xxl": "80px",
+                        "md": "16px",
+                        "sm": "8px",
+                        "gutter": "24px",
+                        "xl": "48px",
+                        "unit": "4px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Geist"],
+                        "label-sm": ["JetBrains Mono"],
+                        "body-md": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "headline-md": ["Geist"],
+                        "code-md": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "label-sm": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "500"}],
+                        "code-md": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-[#0D1117] text-on-surface font-body-md min-h-screen pt-24">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface dark:bg-surface border-b border-outline-variant dark:border-outline-variant transition-all">
+<div class="flex justify-between items-center px-gutter py-md max-w-container-max mx-auto">
+<a class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface flex items-center" href="#">
+                Code <span class="text-primary-container mx-1">&amp;</span> Throttle
+            </a>
+<div class="hidden md:flex space-x-lg items-center">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">Programming</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">FPV</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-on-surface-variant hover:text-primary transition-colors duration-200" href="#">About</a>
+<button class="text-on-surface-variant hover:text-primary transition-colors duration-200 ml-sm cursor-pointer transition-all active:opacity-80">
+<span class="material-symbols-outlined">search</span>
+</button>
+</div>
+<button class="md:hidden text-on-surface-variant hover:text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="max-w-container-max mx-auto px-gutter pb-xxl">
+<!-- Hero Section -->
+<section class="py-xxl flex flex-col md:flex-row items-center justify-between min-h-[600px] border-b border-[#30363D] mb-xxl relative overflow-hidden bg-[radial-gradient(#30363D_1px,transparent_1px)] [background-size:32px_32px] [background-position:center]"><div class="flex-1 z-10">
+<div class="flex items-center gap-sm font-code-md text-label-sm text-on-surface-variant/60 mb-md uppercase tracking-widest">
+<span>programming · fpv · builds</span>
+<span class="w-[2px] h-3 bg-primary-container animate-[pulse_1s_infinite]"></span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-lg max-w-3xl">From the terminal <br/> to the sky.</h1>
+<p class="font-code-md text-code-md text-on-surface-variant mb-md max-w-2xl border-l-2 border-[#30363D] pl-md py-sm">
+        &gt; A personal blog on programming and FPV drone — written from real experience. _
+    </p>
+<div class="flex items-center gap-md text-on-surface-variant/70 font-label-sm mb-xl">
+<span>12 articles published</span>
+<div class="w-[1px] h-3 bg-[#30363D]"></div>
+<span>2 categories</span>
+</div>
+<a class="inline-flex items-center justify-center gap-sm bg-primary-container text-[#0D1117] font-body-md font-bold px-xl py-lg rounded hover:bg-primary transition-all duration-200 group" href="#">
+        Read latest posts
+        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+<div class="hidden md:block flex-1 max-w-md ml-xl">
+<div class="bg-surface-card border border-[#30363D] rounded-xl p-lg shadow-2xl shadow-primary-container/5 transform rotate-2">
+<div class="flex gap-xs mb-md">
+<div class="w-3 h-3 rounded-full bg-error/40"></div>
+<div class="w-3 h-3 rounded-full bg-tertiary/40"></div>
+<div class="w-3 h-3 rounded-full bg-secondary/40"></div>
+</div>
+<pre class="font-code-md text-code-md leading-relaxed">
+<span class="text-secondary">func</span> <span class="text-primary">TunePID</span>() {
+  <span class="text-on-surface-variant">// Betaflight CLI</span>
+  <span class="text-primary-container">set</span> p_pitch = <span class="text-tertiary">45</span>
+  <span class="text-primary-container">set</span> i_pitch = <span class="text-tertiary">50</span>
+  <span class="text-primary-container">set</span> d_pitch = <span class="text-tertiary">27</span>
+  <span class="text-on-surface-variant">save</span>
+}</pre>
+</div>
+</div></section>
+<!-- Featured Articles -->
+<div class="flex justify-between items-end mb-lg pb-sm border-b border-[#30363D]">
+<div class="flex items-baseline gap-sm">
+<h2 class="font-headline-md text-headline-md text-on-surface">Featured</h2>
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">handpicked reads</span>
+</div>
+</div><section class="mb-xxl">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Left Card (Programming) -->
+<article class="bg-[#161B22] border border-[#30363D] hover:border-primary-container transition-colors duration-300 p-lg relative overflow-hidden group flex flex-col justify-between h-full min-h-[300px]">
+<div class="absolute top-0 left-0 w-1 h-full bg-primary-container"></div>
+<div>
+<span class="inline-block px-sm py-xs bg-surface text-primary-container font-label-sm text-label-sm border border-primary-container/30 mb-md">Programming</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-md group-hover:text-primary-container transition-colors">Scaling Go Microservices in the Cloud</h2>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3">Practical strategies for managing high-traffic distributed systems, focusing on robust architecture and operational excellence.</p>
+</div>
+<div class="flex items-center justify-between mt-xl pt-md border-t border-[#30363D]">
+<div class="flex items-center gap-sm">
+<img alt="Author" class="w-8 h-8 rounded-full border border-[#30363D] object-cover" data-alt="A close-up portrait of a male author with short dark hair, wearing a dark grey hoodie, against a moody, minimal dark grey background. Lighting is soft and directional, creating a sleek, professional, and slightly dramatic tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNrCFSxgs19VA01rEnmW71o4ra0Z09XJh6cLj-UTk2f8X45Fv-VDOBcHs9Oi03F4BzmNvdCNSMbfbov5SDmBFdsDHZ31kSf0BerP-yLDAkzIY-jTCrUUc46a1l5XjPSYf1v76Mrvi-JAGGAiGFz8IGq0JLKDwSfeJnksJNQjcbnCZD7w_braplOSzT7heA7UIjA9MMs5uAP8nzeEhUZuZBcqB3Mvn_dazldPILmZgqHsHREYy8FqKq1OlPJ3ulsHAt0mFtWzDsei3s"/>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Oct 14</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">schedule</span> 6 min read
+                        </span>
+</div>
+</article>
+<!-- Right Card (FPV) -->
+<article class="bg-[#161B22] border border-[#30363D] hover:border-secondary-fixed-dim transition-colors duration-300 p-lg relative overflow-hidden group flex flex-col justify-between h-full min-h-[300px]">
+<div class="absolute top-0 left-0 w-1 h-full bg-secondary-fixed-dim"></div>
+<div>
+<span class="inline-block px-sm py-xs bg-surface text-secondary-fixed-dim font-label-sm text-label-sm border border-secondary-fixed-dim/30 mb-md">FPV</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-md group-hover:text-secondary-fixed-dim transition-colors">The Best 5-Inch Build for 2024</h2>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3">A deep dive into component selection for the ultimate freestyle drone, balancing performance, durability, and cost.</p>
+</div>
+<div class="flex items-center justify-between mt-xl pt-md border-t border-[#30363D]">
+<div class="flex items-center gap-sm">
+<img alt="Author" class="w-8 h-8 rounded-full border border-[#30363D] object-cover" data-alt="A close-up portrait of a male author with short dark hair, wearing a dark grey hoodie, against a moody, minimal dark grey background. Lighting is soft and directional, creating a sleek, professional, and slightly dramatic tech aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBigMdK0QbXWodixbcoj3Rb1QnPogK_bUhrn-kJ8JHtrmZwS826KnLWlQ6lEvPFsQzSMGknjnO2GfeOoHD3ae1zvfTO-r12q-gSY-CB4xVo6TDY8H_RFxFderU_aMUXTfLEfj0UH6UDB34nXNERKgTcpW2FDsKKOcDONd5ytoTuQHL_YsM1K1IfxVa-M03msoI8vYuXKo5PHIwuP1Hijt4ZjYRLY4ELCLDygM24BGWPjOGq24VLG3Fj2mCpEi9gtPSByLlXDjZSScBU"/>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Oct 12</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]">schedule</span> 8 min read
+                        </span>
+</div>
+</article>
+</div>
+</section>
+<!-- Recent Posts Section -->
+<section class="mb-xxl">
+<div class="flex justify-between items-end mb-lg pb-sm border-b border-[#30363D]">
+<h2 class="font-headline-md text-headline-md text-on-surface">Recent posts</h2>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary-container transition-colors flex items-center gap-xs" href="#">
+                    View all <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<div class="flex flex-col">
+<!-- Row 1 -->
+<a class="group flex flex-col sm:flex-row sm:items-center py-md border-b border-[#30363D] hover:bg-[#161B22] transition-colors px-sm -mx-sm" href="#">
+<div class="w-32 mb-2 sm:mb-0 shrink-0">
+<span class="font-label-sm text-label-sm text-primary-container">Programming</span>
+</div>
+<h3 class="font-body-lg text-body-lg text-on-surface group-hover:text-primary-container transition-colors flex-grow">Mastering TypeScript Generics</h3>
+<div class="shrink-0 mt-2 sm:mt-0 text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-code-md">Oct 12</span>
+</div>
+</a>
+<!-- Row 2 -->
+<a class="group flex flex-col sm:flex-row sm:items-center py-md border-b border-[#30363D] hover:bg-[#161B22] transition-colors px-sm -mx-sm" href="#">
+<div class="w-32 mb-2 sm:mb-0 shrink-0">
+<span class="font-label-sm text-label-sm text-secondary-fixed-dim">FPV</span>
+</div>
+<h3 class="font-body-lg text-body-lg text-on-surface group-hover:text-secondary-fixed-dim transition-colors flex-grow">First Time Long Range FPV in Java</h3>
+<div class="shrink-0 mt-2 sm:mt-0 text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-code-md">Oct 10</span>
+</div>
+</a>
+<!-- Row 3 -->
+<a class="group flex flex-col sm:flex-row sm:items-center py-md border-b border-[#30363D] hover:bg-[#161B22] transition-colors px-sm -mx-sm" href="#">
+<div class="w-32 mb-2 sm:mb-0 shrink-0">
+<span class="font-label-sm text-label-sm text-primary-container">Programming</span>
+</div>
+<h3 class="font-body-lg text-body-lg text-on-surface group-hover:text-primary-container transition-colors flex-grow">Vim vs VS Code in 2024</h3>
+<div class="shrink-0 mt-2 sm:mt-0 text-right">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-code-md">Oct 08</span>
+</div>
+</a>
+</div>
+</section>
+</main>
+<footer class="bg-[#0D1117] border-t border-[#30363D] pt-xl pb-lg mt-xxl">
+<div class="max-w-container-max mx-auto px-gutter">
+<!-- Top Footer Content -->
+<div class="flex flex-col md:flex-row justify-between gap-xl mb-xl">
+<!-- Left: Logo & Tagline -->
+<div class="flex-1">
+<a class="font-headline-md text-headline-md font-bold text-on-surface flex items-center mb-sm" href="#">
+          Code <span class="text-[#58A6FF] mx-1">&amp;</span> Throttle
+        </a>
+<p class="font-body-md text-label-sm text-on-surface-variant/60 uppercase tracking-wider">
+          From the terminal to the sky.
+        </p>
+</div>
+<!-- Right: Link Columns -->
+<div class="flex gap-xxl">
+<!-- Column 1: Content -->
+<div class="flex flex-col gap-md">
+<h4 class="font-label-sm text-on-surface font-bold uppercase tracking-widest">Content</h4>
+<ul class="flex flex-col gap-sm">
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">Programming</a></li>
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">FPV</a></li>
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">All posts</a></li>
+</ul>
+</div>
+<!-- Column 2: Meta -->
+<div class="flex flex-col gap-md">
+<h4 class="font-label-sm text-on-surface font-bold uppercase tracking-widest">Meta</h4>
+<ul class="flex flex-col gap-sm">
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">About</a></li>
+<li><a class="font-body-md text-on-surface-variant hover:text-primary transition-colors" href="#">RSS Feed</a></li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Bottom Row Divider -->
+<div class="h-[1px] bg-[#30363D] w-full mb-lg"></div>
+<!-- Bottom Footer Row -->
+<div class="flex flex-col sm:flex-row justify-between items-center gap-md">
+<p class="font-label-sm text-on-surface-variant/60">
+        © 2024 Code &amp; Throttle
+      </p>
+<p class="font-label-sm text-on-surface-variant/40">
+        Built with passion from Semarang.
+      </p>
+</div>
+</div>
+</footer></body></html>

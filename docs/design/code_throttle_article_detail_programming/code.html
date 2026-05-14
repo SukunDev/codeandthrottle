@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mastering TypeScript Generics: A Deep Dive - Code &amp; Throttle</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#a2c9ff",
+                        "surface": "#101419",
+                        "primary-fixed": "#d3e4ff",
+                        "secondary": "#41dedc",
+                        "outline": "#8b919d",
+                        "on-surface": "#e0e2ea",
+                        "primary-container": "#58a6ff",
+                        "on-tertiary": "#432c00",
+                        "on-primary-fixed": "#001c38",
+                        "surface-bright": "#36393f",
+                        "secondary-fixed-dim": "#3ddbd9",
+                        "surface-dim": "#101419",
+                        "surface-container-high": "#272a30",
+                        "on-secondary": "#003736",
+                        "surface-tint": "#a2c9ff",
+                        "on-tertiary-fixed-variant": "#614000",
+                        "on-surface-variant": "#c0c7d4",
+                        "on-error-container": "#ffdad6",
+                        "inverse-surface": "#e0e2ea",
+                        "inverse-primary": "#0060aa",
+                        "tertiary-fixed": "#ffddaf",
+                        "tertiary": "#ffba42",
+                        "primary": "#a2c9ff",
+                        "error": "#ffb4ab",
+                        "surface-container-lowest": "#0b0e14",
+                        "surface-container-highest": "#32353b",
+                        "background": "#0D1117", /* Enforcing theme base */
+                        "tertiary-container": "#da9600",
+                        "surface-container": "#1c2025",
+                        "on-primary": "#00315c",
+                        "secondary-fixed": "#63f8f6",
+                        "tertiary-fixed-dim": "#ffba42",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "on-secondary-container": "#004a49",
+                        "surface-container-low": "#161B22", /* Adjusted for spec */
+                        "secondary-container": "#00c2c0",
+                        "on-secondary-fixed-variant": "#00504f",
+                        "on-secondary-fixed": "#00201f",
+                        "on-tertiary-container": "#4f3400",
+                        "on-primary-fixed-variant": "#004882",
+                        "surface-variant": "#32353b",
+                        "on-primary-container": "#003a6b",
+                        "on-background": "#e0e2ea",
+                        "inverse-on-surface": "#2d3136",
+                        "outline-variant": "#30363D", /* Adjusted for spec */
+                        "on-tertiary-fixed": "#281800",
+                        "custom-bg": "#0D1117",
+                        "custom-surface": "#161B22",
+                        "custom-code-bg": "#090C10",
+                        "custom-border": "#30363D",
+                        "custom-primary": "#58A6FF",
+                        "custom-secondary": "#3DDBD9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "xl": "48px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "lg": "24px",
+                        "container-max": "1100px",
+                        "xs": "4px",
+                        "unit": "4px",
+                        "xxl": "80px"
+                    },
+                    "fontFamily": {
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Geist"],
+                        "headline-lg-mobile": ["Geist"],
+                        "body-md": ["Geist"],
+                        "body-lg": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "code-md": ["JetBrains Mono"],
+                        "display-lg": ["Geist"]
+                    },
+                    "fontSize": {
+                        "label-sm": ["12px", { "lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "headline-lg-mobile": ["24px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "code-md": ["14px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #0D1117; }
+    </style>
+</head>
+<body class="bg-[#0D1117] text-on-surface font-body-md min-h-screen flex flex-col antialiased">
+<!-- TopNavBar Component -->
+<nav class="bg-surface dark:bg-surface fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline-variant">
+<div class="flex justify-between items-center px-gutter py-md max-w-container-max mx-auto">
+<div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-on-surface flex items-center gap-xs cursor-pointer transition-all active:opacity-80">
+                Code <span class="text-custom-primary">&amp;</span> Throttle
+            </div>
+<div class="hidden md:flex items-center gap-gutter">
+<a class="text-primary dark:text-primary border-b-2 border-primary font-body-md text-body-md hover:text-primary transition-colors duration-200 cursor-pointer active:opacity-80 pb-1" href="#">Programming</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary font-body-md text-body-md transition-colors duration-200 cursor-pointer active:opacity-80 pb-1" href="#">FPV</a>
+<a class="text-on-surface-variant dark:text-on-surface-variant hover:text-primary font-body-md text-body-md transition-colors duration-200 cursor-pointer active:opacity-80 pb-1" href="#">About</a>
+</div>
+<div class="flex items-center cursor-pointer transition-all active:opacity-80 hover:text-primary transition-colors duration-200 text-on-surface-variant dark:text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="search">search</span>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="flex-grow pt-[80px]">
+<!-- Article Header -->
+<header class="max-w-[720px] mx-auto px-gutter pt-xl pb-lg">
+<div class="flex items-center gap-sm mb-md">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Home</span>
+<span class="text-on-surface-variant font-label-sm text-label-sm">/</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Programming</span>
+</div>
+<div class="mb-md">
+<span class="inline-block bg-[#161B22] border border-[#30363D] text-custom-primary font-label-sm text-label-sm px-sm py-xs rounded">Programming</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface mb-md">Mastering TypeScript Generics: A Deep Dive</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg">A comprehensive guide to understanding and implementing flexible, reusable components in TypeScript.</p>
+<div class="flex items-center gap-md">
+<div class="w-[40px] h-[40px] rounded-full bg-[#161B22] border border-custom-primary flex items-center justify-center text-custom-primary font-headline-md text-headline-md">
+                    CT
+                </div>
+<div class="flex flex-col">
+<span class="font-body-md text-body-md font-medium text-on-surface">Alex Mercer</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Oct 12 · 8 min read</span>
+</div>
+</div>
+</header>
+<!-- Divider -->
+<hr class="border-t border-[#30363D] w-full my-lg"/>
+<!-- Article Body -->
+<article class="max-w-[680px] mx-auto px-gutter pb-xxl">
+<p class="font-body-lg text-body-lg text-on-surface mb-md leading-relaxed">
+                Generics are a fundamental feature of statically-typed languages, allowing developers to write flexible, reusable code components that work across a variety of types rather than a single one. In TypeScript, generics provide a way to create components that can operate over multiple types while maintaining strict type safety, bridging the gap between JavaScript's dynamic nature and static predictability.
+            </p>
+<p class="font-body-lg text-body-lg text-on-surface mb-lg leading-relaxed">
+                When you build large-scale applications, you often encounter situations where a function or class needs to handle data of varying shapes. Without generics, you might resort to using the `any` type, which defeats the purpose of TypeScript by stripping away compiler checks. Generics solve this elegantly by introducing type variables.
+            </p>
+<!-- Code Block -->
+<div class="bg-[#090C10] border border-[#30363D] border-l-2 border-l-custom-primary rounded mb-lg relative">
+<div class="absolute top-0 right-0 px-sm py-xs border-b border-l border-[#30363D] bg-[#161B22] rounded-bl">
+<span class="font-label-sm text-label-sm text-on-surface-variant">typescript</span>
+</div>
+<pre class="p-md pt-lg overflow-x-auto"><code class="font-code-md text-code-md text-on-surface">function identity&lt;T&gt;(arg: T): T {
+    return arg;
+}
+
+// Usage
+let output = identity&lt;string&gt;("myString");
+let numOutput = identity(42); // Type argument inference</code></pre>
+</div>
+<p class="font-body-lg text-body-lg text-on-surface mb-lg leading-relaxed">
+                In the example above, `T` acts as a placeholder for the type that will be provided when the function is called. This guarantees that the return type matches the argument type exactly, maintaining a strict contract without tying the function to a specific primitive.
+            </p>
+<blockquote class="border-l-2 border-custom-primary pl-md py-sm my-lg text-on-surface-variant italic font-body-lg text-body-lg">
+                "Generics are the secret weapon for building robust SDKs and libraries. They allow the consumer of your API to dictate the shape of the data, while you enforce the structural integrity of the operations."
+            </blockquote>
+<p class="font-body-lg text-body-lg text-on-surface mb-xl leading-relaxed">
+                Mastering generics is a critical step in transitioning from a casual TypeScript user to an advanced architect. By embracing type variables, constraints, and utility types, you unlock the true power of the compiler to catch structural errors before code ever hits production.
+            </p>
+<!-- Tags -->
+<div class="flex items-center gap-sm mt-lg pt-md border-t border-[#30363D]">
+<span class="font-label-sm text-label-sm text-on-surface-variant mr-sm">Tags:</span>
+<span class="inline-block bg-[#161B22] border border-[#30363D] text-on-surface-variant font-label-sm text-label-sm px-sm py-xs rounded hover:border-custom-primary transition-colors cursor-pointer">TypeScript</span>
+<span class="inline-block bg-[#161B22] border border-[#30363D] text-on-surface-variant font-label-sm text-label-sm px-sm py-xs rounded hover:border-custom-primary transition-colors cursor-pointer">Generics</span>
+<span class="inline-block bg-[#161B22] border border-[#30363D] text-on-surface-variant font-label-sm text-label-sm px-sm py-xs rounded hover:border-custom-primary transition-colors cursor-pointer">Web Dev</span>
+</div>
+</article>
+<!-- Divider -->
+<hr class="border-t border-[#30363D] w-full"/>
+<!-- Related Articles -->
+<section class="max-w-container-max mx-auto px-gutter py-xxl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-lg">You might also like</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+<!-- Card 1 -->
+<div class="bg-[#161B22] border border-[#30363D] rounded p-lg hover:border-custom-primary transition-colors cursor-pointer flex flex-col group">
+<span class="text-custom-primary font-label-sm text-label-sm mb-sm inline-block">Programming</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm group-hover:text-custom-primary transition-colors">Advanced State Management in React</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md flex-grow">Moving beyond simple useState hooks to orchestrate complex application data flows.</p>
+<div class="flex items-center text-on-surface-variant font-label-sm text-label-sm mt-auto pt-md border-t border-[#30363D]">
+<span>Oct 05 · 12 min read</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-[#161B22] border border-[#30363D] rounded p-lg hover:border-custom-secondary transition-colors cursor-pointer flex flex-col group">
+<span class="text-custom-secondary font-label-sm text-label-sm mb-sm inline-block">FPV</span>
+<h3 class="font-headline-md text-headline-md text-on-surface mb-sm group-hover:text-custom-secondary transition-colors">Tuning PID Loops for Cinematic Flights</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md flex-grow">A mathematical approach to smoothing out propwash and optimizing your flight controller.</p>
+<div class="flex items-center text-on-surface-variant font-label-sm text-label-sm mt-auto pt-md border-t border-[#30363D]">
+<span>Sep 28 · 6 min read</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer Component -->
+<footer class="bg-surface dark:bg-surface w-full py-xl border-t border-outline-variant dark:border-outline-variant mt-auto">
+<div class="max-w-container-max mx-auto flex flex-col md:flex-row justify-between items-center px-gutter gap-md md:gap-0">
+<div class="font-headline-md text-headline-md font-bold text-on-surface">
+                Code <span class="text-custom-primary">&amp;</span> Throttle
+            </div>
+<div class="font-label-sm text-label-sm uppercase tracking-widest text-secondary dark:text-secondary">
+                © 2024 Code &amp; Throttle. Built for precision.
+            </div>
+<div class="flex items-center gap-lg">
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors" href="#">RSS Feed</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors" href="#">Github</a>
+<a class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant hover:text-secondary transition-colors" href="#">Privacy Policy</a>
+</div>
+</div>
+</footer>
+</body></html>
